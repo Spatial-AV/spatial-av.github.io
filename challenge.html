@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-AVIS Challenge | SpatialAV at ICME 2027</title>
+<meta name="description" content="Find and segment every sounding object in a colored 3D point cloud using binaural audio and listener pose. Explore the task, evaluation and timeline.">
+<meta name="theme-color" content="#164a80">
+<link rel="canonical" href="https://spatial-av.github.io/challenge">
+<meta property="og:url" content="https://spatial-av.github.io/challenge">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpatialAV 2027">
+<meta property="og:title" content="3D-AVIS Challenge | SpatialAV at ICME 2027">
+<meta property="og:description" content="3D Audio-Visual Instance Segmentation at SpatialAV, IEEE ICME 2027. Task, dataset, metrics and competition dates.">
+<link rel="icon" type="image/png" sizes="32x32" href="spatialav-icme-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="spatialav-icme.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="spatialav-icme-180.png">
+<link rel="stylesheet" href="challenge.css">
+<script src="site.js" defer></script><script src="cloud-view.js" defer></script><script src="kitchen-points.js" defer></script><script src="kitchen.js" defer></script><script src="cloud.js" defer></script><script src="demo.js" defer></script>
+</head>
+<body id="top" class="contest">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="ArrowDown" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="AudioLines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol><symbol id="Focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol><symbol id="Move3d" viewBox="0 0 24 24"><path d="M5 3v16h16"/><path d="m5 19 6-6"/><path d="m2 6 3-3 3 3"/><path d="m18 16 3 3-3 3"/></symbol><symbol id="Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="ScanLine" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol></svg>
+
+<a href="#main" class="skip">Skip to content</a>
+<span id="navigation-help" hidden>Drag to rotate. Scroll or pinch to zoom. Shift-drag to pan. Use the arrow keys to rotate, plus or minus to zoom, and Home to reset.</span>
+<header>
+<div class="wrap bar">
+<a class="brand" href="https://2027.ieeeicme.org/"><img src="icme.webp" width="160" height="41" alt="IEEE ICME 2027"></a>
+<nav id="nav" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#task">Task</a><a href="#data">Dataset</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#faq">FAQ</a></nav><a href="/" class="navbtn">SpatialAV workshop <svg class="i" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+<button type="button" class="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#Menu"/></svg></button>
+</div></header>
+<main id="main">
+<section id="overview" aria-labelledby="name">
+<div class="hero"><div class="wrap intro">
+<div class="identity">
+<p class="eyebrow">SpatialAV Challenge <span> / </span> IEEE ICME 2027</p>
+<h1 id="name">3D-AVIS<span class="visually-hidden"> Challenge</span></h1>
+<p class="subtitle">3D Audio-Visual<br>Instance Segmentation</p>
+<p class="lead">Given a colored 3D point cloud, one binaural recording and the listener’s pose, predict a separate mask for each sounding object.</p>
+<div class="actions"><a href="#demo" class="primary"><svg class="i" aria-hidden="true"><use href="#AudioLines"/></svg>Audio demo</a><a href="#participate" class="link">How to enter <svg class="i" aria-hidden="true"><use href="#ArrowDown"/></svg></a></div>
+</div>
+<figure class="teaser">
+<div class="study" data-source="microwave">
+<canvas id="scan" width="1440" height="1008" role="group" aria-roledescription="3D view" aria-describedby="navigation-help" tabindex="0" aria-label="Kitchen point cloud. Blue points mark the active microwave."></canvas>
+<svg id="tagLayer" aria-hidden="true" viewBox="0 0 1000 680">
+<g><path/><path/><circle r="8"/><text></text></g></svg>
+<div class="study-options" role="group" aria-label="Kitchen view">
+<button data-display="mask" aria-pressed="true">Instance mask</button>
+<button data-display="scene" aria-pressed="false">RGB point cloud</button>
+</div>
+<div class="view-tools" role="group" aria-label="3D view controls">
+<button type="button" data-action="minus" aria-label="Zoom out" title="Zoom out (-)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button type="button" data-action="plus" aria-label="Zoom in" title="Zoom in (+)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button type="button" data-action="reset" id="restore" title="Reset view (Home)" aria-label="Reset view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg></button>
+<button type="button" data-action="expand" title="Enlarge view" aria-label="Enlarge view" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+</div>
+<div class="soundplayer" role="group" aria-label="Binaural recordings in the kitchen">
+<audio id="recording" preload="metadata" src="microwave.mp3"></audio>
+<button type="button" id="listen" aria-label="Play microwave recording" title="Play or pause"><svg class="i" aria-hidden="true"><use href="#Play"/></svg></button>
+<div class="soundname" aria-live="polite"><span class="descriptor">Binaural audio</span><strong id="device">Microwave</strong></div>
+<div class="track"><div id="bars" aria-hidden="true"></div><input type="range" id="seek" aria-label="Seek recording" value="0" min="0" max="1000"></div>
+<span class="timer" id="elapsed">0:00 / 0:11</span>
+<div class="choose"><button type="button" id="backClip" aria-label="Previous kitchen recording" title="Previous kitchen recording"><svg class="i" aria-hidden="true"><use href="#ChevronLeft"/></svg></button><span id="clipNumber">1 / 2</span><button type="button" id="nextClip" aria-label="Next kitchen recording" title="Next kitchen recording"><svg class="i" aria-hidden="true"><use href="#ChevronRight"/></svg></button></div>
+</div>
+<figcaption class="visually-hidden" id="viewHint" aria-live="polite">The microwave is active. Blue points indicate its instance mask.</figcaption>
+</figure>
+</div></div>
+<dl class="wrap dates">
+<div><dt><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15h4m-2-2v4"/></svg>Challenge opens</dt><dd><time datetime="2027-03-06">March 6, 2027</time></dd></div>
+<div><dt><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Challenge closes</dt><dd><time datetime="2027-05-06">May 6, 2027</time></dd></div>
+<div><dt><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01m3 0h.01M12 17v-5m-2 2 2-2 2 2"/></svg>Competition platform</dt><dd>To be announced</dd></div>
+</dl>
+</section>
+<section id="task" class="wrap block" aria-labelledby="taskTitle">
+<h2 id="taskTitle">Task</h2>
+<p class="task-goal">Identify and segment all sounding object instances in a 3D scene.</p>
+<div class="task-layout">
+<div class="task-spec">
+<h3>Inputs</h3>
+<ul class="task-inputs">
+<li><strong>Colored 3D point cloud</strong><p><i>N</i> points with XYZ coordinates and RGB values.</p></li>
+<li><strong>Binaural audio</strong><p>One recording with a channel for each ear.</p></li>
+<li><strong>Listener pose</strong><p>Position and orientation in scene coordinates.</p></li>
+</ul>
+<div class="task-output">
+<h3>Output</h3>
+<p class="mask-type"><strong>Instance masks</strong><span class="mask-set" role="math" aria-label="A set of K binary masks, each of length N"><i>M</i> = {<i>m</i><sub>1</sub>, …, <i>m</i><sub><i>K</i></sub>}, &nbsp;<i>m</i><sub><i>k</i></sub> ∈ {0, 1}<sup><i>N</i></sup></span></p>
+<p>Each of the <i>K</i> sounding instances has one binary mask aligned with the <i>N</i> input points. If <i>K</i> = 0, the output is the empty set (∅).</p>
+</div>
+</div>
+<figure class="coffee">
+<div class="frames">
+<figure><img src="kitchen.webp" width="960" height="960" alt="A kitchen counter with coffee machines A and B on either side of kettle C."><figcaption>RGB reference</figcaption></figure>
+<figure><img src="mask.webp" width="1000" height="738" alt="The point cloud with only coffee machine A highlighted in blue."><figcaption>3D instance mask</figcaption></figure>
+</div>
+<figcaption>Only coffee machine <b>A</b> is running (<i>K</i> = 1). The blue mask excludes the silent coffee machine <b>B</b> and kettle <b>C</b>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="demo" class="band" aria-labelledby="demoTitle">
+<div class="wrap block examples">
+<div class="clips">
+<h2 id="demoTitle">Sound direction and instance masks</h2>
+<p>Compare four independent stereo clips from the same simulated room. Each active loudspeaker has its own mask.</p>
+</div>
+<section class="viewer" id="example" aria-label="Simulated loudspeakers">
+<div class="stage">
+<canvas id="cloud" width="1060" height="650" tabindex="0" role="group" aria-roledescription="3D view" aria-describedby="navigation-help" aria-label="A point cloud of two speakers on either side of a turntable."></canvas>
+<div class="view-tools" role="group" aria-label="3D view controls">
+<button type="button" data-action="minus" aria-label="Zoom out" title="Zoom out (-)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button type="button" data-action="plus" aria-label="Zoom in" title="Zoom in (+)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button type="button" data-action="reset" id="reset" title="Reset view (Home)" aria-label="Reset view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg></button>
+<button type="button" data-action="expand" title="Enlarge view" aria-label="Enlarge view" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+</div>
+<div class="deck">
+<div class="deckrow"><h3>Loudspeakers</h3><div class="pager"><button type="button" id="prev" aria-label="Previous clip"><svg class="i" aria-hidden="true"><use href="#ChevronLeft"/></svg></button><span id="count">3 of 4</span><button type="button" id="next" aria-label="Next clip"><svg class="i" aria-hidden="true"><use href="#ChevronRight"/></svg></button></div></div>
+<div class="playback"><button type="button" id="play" aria-label="Play both speakers"><svg class="i" aria-hidden="true"><use href="#Play"/></svg></button><div id="wave" aria-hidden="true"></div><span id="time">0:04</span><button type="button" id="reveal" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#ScanLine"/></svg> Hide masks</button></div>
+<p id="explain" aria-live="polite"><span class="left">Left speaker</span><span class="right">Right speaker</span></p>
+<audio preload="metadata" src="both_speakers.wav"></audio>
+</div>
+</section>
+<div class="choices" role="group" aria-label="Listen to the four simulated clips">
+<button class="clip" data-clip="left_speaker" aria-current="false"><span class="symbol"><svg class="i" aria-hidden="true"><use href="#Play"/></svg></span><span>Left speaker only</span><span>1 mask</span></button>
+<button class="clip" data-clip="right_speaker" aria-current="false"><span class="symbol"><svg class="i" aria-hidden="true"><use href="#Play"/></svg></span><span>Right speaker only</span><span>1 mask</span></button>
+<button class="clip" data-clip="both_speakers" aria-current="true"><span class="symbol"><svg class="i" aria-hidden="true"><use href="#Play"/></svg></span><span>Both speakers</span><span>2 masks</span></button>
+<button class="clip" data-clip="silence" aria-current="false"><span class="symbol"><svg class="i" aria-hidden="true"><use href="#Play"/></svg></span><span>Silence</span><span>0 masks</span></button>
+</div>
+</div>
+</section>
+<section id="data" class="wrap cols overview-row" aria-labelledby="dataTitle">
+<h2 id="dataTitle">Dataset</h2>
+<p>The 3D-AVIS dataset will be released soon.</p>
+</section>
+<section id="evaluation" class="wrap cols overview-row" aria-labelledby="evalTitle">
+<h2 id="evalTitle">Evaluation</h2>
+<div class="metrics">
+<p><strong>Point IoU</strong> measures point-level overlap between predicted and reference masks.</p>
+<p><strong>Instance F1</strong> combines precision and recall across individual sounding objects.</p>
+</div>
+</section>
+<section id="participate" class="band" aria-labelledby="partTitle">
+<div class="wrap block cols">
+<div id="platform"><h2 id="partTitle">How to enter</h2>
+<p class="question">Registration and submission details will be announced here.</p>
+</div>
+<ol class="steps">
+<li><time datetime="2027-03-06">Mar 6, 2027</time><div><h3>Challenge opens</h3></div></li>
+<li><time datetime="2027-04-09">Apr 9, 2027</time><div><h3>Workshop paper deadline</h3><p>Challenge papers may be up to six pages, including references. See the <a href="/#cfp">Call for Papers <svg class="i" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>.</p></div></li>
+<li><time datetime="2027-05-06">May 6, 2027</time><div><h3>Challenge closes</h3><p>Deadline for submitting predictions.</p></div></li>
+<li><time datetime="2027-07">July 2027</time><div><h3>SpatialAV at ICME</h3><p>Challenge results will be presented at the workshop in Xiamen, China. The workshop date will be announced.</p></div></li>
+</ol>
+</div></section>
+<section id="faq" class="wrap block cols" aria-labelledby="faqTitle">
+<h2 id="faqTitle">Frequently asked<br> questions</h2>
+<div>
+<details><summary>What audio does the model receive?</summary><p>Each input includes one binaural recording with a channel for each ear.</p></details>
+<details><summary>Does the model receive RGB images?</summary><p>No. Each 3D point carries its own RGB values.</p></details>
+<details><summary>Can two objects of the same class share a mask?</summary><p>No. Predict a separate mask for each sounding object.</p></details>
+<details><summary>What if no object is sounding?</summary><p>Return an empty set of masks.</p></details>
+<details><summary>When are papers and predictions due?</summary><p><a href="/#cfp">Workshop papers</a> are due April 9, 2027. Challenge predictions are due May 6, 2027.</p></details>
+</div></section>
+</main>
+<footer class="wrap site-footer">
+<span><a href="/">SpatialAV</a> &nbsp; / &nbsp; IEEE ICME 2027</span>
+<a id="contact" class="contact" href="mailto:spatialav@outlook.com" aria-label="Contact the SpatialAV organizers at spatialav@outlook.com"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>spatialav@outlook.com</a>
+<a href="#top">Back to top <svg class="i" aria-hidden="true"><use href="#ArrowUp"/></svg></a>
+</footer>
+</body></html>
